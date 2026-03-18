@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Für dich</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: Arial, Helvetica, sans-serif;
+      color: white;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+      background: url("hintergrund.jpg") center center / cover no-repeat fixed;
+    }
+
+    /* dunkles Overlay für bessere Lesbarkeit */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(
+          135deg,
+          rgba(0, 0, 0, 0.72),
+          rgba(0, 0, 0, 0.48)
+        );
+      backdrop-filter: blur(3px);
+      z-index: 0;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 28px;
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      overflow: hidden;
+    }
+
+    .hero {
+      padding: 38px 32px 24px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 14px;
+      letter-spacing: 0.3px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 16px auto 0;
+      max-width: 700px;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      padding: 0 24px 24px;
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .panel-header {
+      padding: 14px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.9);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .image-wrap {
+      aspect-ratio: 4 / 3;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .image-wrap img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .map-wrap {
+      aspect-ratio: 4 / 3;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .audio-section {
+      padding: 0 24px 30px;
+    }
+
+    .audio-card {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .audio-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .audio-text {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.5;
+      max-width: 700px;
+    }
+
+    audio {
+      width: min(100%, 520px);
+      border-radius: 14px;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      border-radius: 16px;
+      padding: 14px 22px;
+      font-size: 1rem;
+      font-weight: 700;
+      transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      opacity: 0.96;
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .primary-btn {
+      background: white;
+      color: #111;
+      box-shadow: 0 8px 26px rgba(255, 255, 255, 0.16);
+    }
+
+    .secondary-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hint {
+      margin-top: 6px;
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .tap-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .tap-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .tap-box {
+      width: min(92vw, 420px);
+      text-align: center;
+      padding: 28px 24px;
+      border-radius: 24px;
+      background: rgba(20, 20, 20, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .tap-box h2 {
+      margin: 0 0 12px;
+      font-size: 1.4rem;
+    }
+
+    .tap-box p {
+      margin: 0 0 18px;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 860px) {
+      .content {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 28px 20px 18px;
+      }
+
+      .content,
+      .audio-section {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 14px;
+      }
+
+      .card {
+        border-radius: 22px;
+      }
+
+      .hero {
+        padding: 24px 16px 14px;
+      }
+
+      .content,
+      .audio-section {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .audio-card {
+        padding: 18px;
+      }
+
+      button {
+        width: 100%;
+      }
+
+      .button-row {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Overlay für ersten Tap -> startet Musik -->
+  <div class="tap-overlay" id="tapOverlay" onclick="startAudio()">
+    <div class="tap-box">
+      <h2>Tippe zum Starten</h2>
+      <p>Beim ersten Tippen startet das Lied und du kommst direkt auf die Seite.</p>
+      <button class="primary-btn">Jetzt öffnen</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="card">
+      <section class="hero">
+        <div class="badge">Häppy Börsday Sähwuii</div>
+        <h1>Ein besonderer Moment</h1>
+        <p class="subtitle">
+         
+        </p>
+      </section>
+
+      <section class="content">
+        <div class="panel">
+          <div class="panel-header">Foto</div>
+          <div class="image-wrap">
+            <img src="bild.jpg" alt="Foto" />
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">Ort</div>
+          <div class="map-wrap">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d405.9972174575926!2d8.692458360012296!3d50.10617528476534!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47bd0fb4b65c0eaf%3A0x9082989a15dde4f!2sMain%20Kebab%20Haus!5e1!3m2!1sde!2sde!4v1773827573553!5m2!1sde!2sde"
+              allowfullscreen
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </section>
+
+      <section class="audio-section">
+        <div class="audio-card">
+          <p class="audio-title">Musik</p>
+          <p class="audio-text">
+          
+          </p>
+
+          <audio id="musik" loop controls>
+            <source src="lied.mp3" type="audio/mpeg" />
+            Dein Browser unterstützt dieses Audioformat nicht.
+          </audio>
+
+          <div class="button-row">
+            <button class="primary-btn" onclick="startAudio()">▶ Musik starten</button>
+            <button class="secondary-btn" onclick="pauseAudio()">⏸ Pause</button>
+          </div>
+
+          <div class="hint">Tipp: Nach dem ersten Antippen läuft die Seite ganz normal weiter.</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const audio = document.getElementById("musik");
+    const tapOverlay = document.getElementById("tapOverlay");
+    let started = false;
+
+    function hideOverlay() {
+      tapOverlay.classList.add("hidden");
+    }
+
+    function startAudio() {
+      audio.play().then(() => {
+        started = true;
+        hideOverlay();
+      }).catch(() => {
+        // Falls Autoplay/Play blockiert wird, Overlay bleibt sichtbar
+      });
+    }
+
+    function pauseAudio() {
+      audio.pause();
+    }
+
+    // Versuch beim Laden direkt zu starten
+    window.addEventListener("load", () => {
+      audio.play().then(() => {
+        started = true;
+        hideOverlay();
+      }).catch(() => {
+        // Browser blockiert Autoplay -> Nutzer tippt auf Overlay
+      });
+    });
+
+    // Irgendein erster Tap/Klick auf die Seite startet ebenfalls
+    document.addEventListener("click", () => {
+      if (!started) {
+        startAudio();
+      }
+    }, { once: false });
+  </script>
+</body>
+</html>
